@@ -586,7 +586,7 @@
   "variable": [
     {
       "key": "BASE_URL",
-      "value": ""
+      "value": "https://real-estate-management-udacity-api.onrender.com"
     },
     {
       "key": "MANAGER_TOKEN",
@@ -594,7 +594,7 @@
     },
     {
       "key": "AGENT_TOKEN",
-      "secret": true
+      "value": ""
     },
     {
       "key": "landlord_id",

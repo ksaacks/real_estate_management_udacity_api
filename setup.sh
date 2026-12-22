@@ -1,5 +1,5 @@
 # Auth0 Public Configuration
-export AUTH0_DOMAIN="https://auth0.com"
+export AUTH0_DOMAIN="fsndks.us.auth0.com"
 export ALGORITHMS="RS256"
 export API_AUDIENCE="REM_Udacity_api"
 export AUTH0_CLIENT_ID="cdzaqsLOsqREILztQRQEMIF2WrhEvDKI"

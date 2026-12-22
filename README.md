@@ -1,26 +1,4 @@
 
-2. TODO: Deployment
-Application is hosted live at student provided URL
-    API is hosted live on a cloud platform, such as Heroku or Render
-    URL must be provided in project README file
-    API can be accessed by URL and requires authentication
-
-Includes instructions to set up authentication
-    Instructions must be provided in README file for setting up authentication so reviewers can test endpoints at live application endpoint
-
-
-1. TODO: Code Quality & Documentation
-Project includes thorough documentation
-    Document project description in README file, including the following information:
-        Motivation for the project
-        URL location for the hosted API
-        Project dependencies, local development and hosting instructions,
-        Detailed instructions for scripts to set up authentication, install any project dependencies and run the development server.
-        Documentation of API behavior and RBAC controls
-        KS: Maybe add POSTMAN collection file to project if possible
-
-==========
-
 # Real Estate Management API (Udacity Capstone)
 
 This is the final capstone project for the Udacity Full-Stack Web Developer Nanodegree. While practicing the various skills learnt throughout this course, it aims to outline the basic relationship between landlord, property (real estate), tenant and lease agreement. Authorised users are able to call GET, POST, PATCH and DELETE methods on each available resource, ensuring data integrity and appropriate error handling.
@@ -36,8 +14,8 @@ Ensure you have Python3, pip and PostgreSQL installed locally.
 
 1. **Clone the repository and create a virtual environment:**
    ```bash
-   git clone <your-repo-url>
-   cd <your-repo-folder>
+   git clone https://github.com/ksaacks/real_estate_management_udacity_api.git
+   cd real_estate_management_udacity_api
    python -m venv remvenv
    source remvenv/bin/activate  # On Windows Git Bash (use remvenv\Scripts\activate on CMD)
    ```
@@ -87,6 +65,13 @@ Authorization: Bearer <YOUR_JWT_TOKEN>
 
 > **Note:** Auth0 tokens expire after a set period (typically 24 hours). If requests return `401 Unauthorized` (`token_expired`), generate fresh tokens in Auth0 and update your `.env` file.
 
+### Generating Fresh Auth0 Tokens
+1. Open the Auth0 login URL below in your browser (uses `prompt=login` so you can sign in as either the **Manager** or **Agent** user):
+   ```text
+   https://fsndks.us.auth0.com/authorize?audience=REM_Udacity_api&response_type=token&client_id=cdzaqsLOsqREILztQRQEMIF2WrhEvDKI&redirect_uri=https://real-estate-management-udacity-api.onrender.com&prompt=login
+   ```
+2. Sign in with the desired role credentials. After redirecting to the Render URL (which returns a `404` because `/` is not a defined API route), copy the JWT value after `#access_token=` in your browser's address bar.
+
 ---
 
 ## Running Tests
@@ -120,8 +105,9 @@ A pre-configured Postman collection (`REM_Udacity.postman_collection.json`) is i
 ## API Reference
 
 ### Base URL
-- Local: `http://127.0.0.1:5000`
-- Production: `<your-deployed-url>` *(update once hosted)*
+- **Production (Render):** `https://real-estate-management-udacity-api.onrender.com`
+- **Local Development:** `http://127.0.0.1:5000`
+
 
 ### Error Handling
 Errors are returned as JSON objects in the following format:
@@ -147,7 +133,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `GET /landlords`
 - **Permission:** `get:landlords`
 - **General:** Returns a list of all landlord objects, success value, and total count.
-- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/landlords`
 ```json
 {
     "landlords": [
@@ -164,7 +150,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `GET /landlords/{landlord_id}`
 - **Permission:** `get:landlord`
 - **General:** Returns a specific landlord object for the given ID.
-- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/landlords/12`
 ```json
 {
     "landlord": {
@@ -178,7 +164,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `POST /landlords`
 - **Permission:** `post:landlord`
 - **General:** Creates a new landlord using the submitted `name`.
-- **Sample:** `curl -X POST -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "Jack Sparrow"}' http://127.0.0.1:5000`
+- **Sample:** `curl -X POST -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "Jack Sparrow"}' http://127.0.0.1:5000/landlords`
 ```json
 {
     "landlord": {
@@ -192,7 +178,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `PATCH /landlords/{landlord_id}`
 - **Permission:** `patch:landlord`
 - **General:** Updates an existing landlord's `name`.
-- **Sample:** `curl -X PATCH -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "Captain Jack Sparrow"}' http://127.0.0.1:5000`
+- **Sample:** `curl -X PATCH -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "Captain Jack Sparrow"}' http://127.0.0.1:5000/landlords/12`
 ```json
 {
     "landlord": {
@@ -206,7 +192,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `DELETE /landlords/{landlord_id}`
 - **Permission:** `delete:landlord`
 - **General:** Deletes a landlord by ID (returns `422` if still linked to properties).
-- **Sample:** `curl -X DELETE -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -X DELETE -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/landlords/12`
 ```json
 {
     "deleted": 12,
@@ -223,7 +209,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `GET /properties`
 - **Permission:** `get:properties`
 - **General:** Returns a list of all property objects, success value, and total count.
-- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/properties`
 ```json
 {
     "properties": [
@@ -242,7 +228,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `GET /properties/{property_id}`
 - **Permission:** `get:property`
 - **General:** Returns a specific property object for the given ID.
-- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/properties/11`
 ```json
 {
     "property": {
@@ -258,7 +244,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `POST /properties`
 - **Permission:** `post:property`
 - **General:** Creates a new property using `name`, `address`, and `landlord_id`.
-- **Sample:** `curl -X POST -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "Black Pearl", "address": "7 Seas, Caribbean", "landlord_id": 12}' http://127.0.0.1:5000`
+- **Sample:** `curl -X POST -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "Black Pearl", "address": "7 Seas, Caribbean", "landlord_id": 12}' http://127.0.0.1:5000/properties`
 ```json
 {
     "property": {
@@ -274,7 +260,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `PATCH /properties/{property_id}`
 - **Permission:** `patch:property`
 - **General:** Updates an existing property's `name`, `address`, and/or `landlord_id`.
-- **Sample:** `curl -X PATCH -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "THE Black Pearl", "address": "Anywhere on the 7 Seas, Caribbean"}' http://127.0.0.1:5000`
+- **Sample:** `curl -X PATCH -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "THE Black Pearl", "address": "Anywhere on the 7 Seas, Caribbean"}' http://127.0.0.1:5000/properties/11`
 ```json
 {
     "property": {
@@ -290,7 +276,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `DELETE /properties/{property_id}`
 - **Permission:** `delete:property`
 - **General:** Deletes a property by ID.
-- **Sample:** `curl -X DELETE -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -X DELETE -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/properties/11`
 ```json
 {
     "deleted": 11,
@@ -309,7 +295,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `GET /tenants`
 - **Permission:** `get:tenants`
 - **General:** Returns a list of all tenant objects, success value, and total count.
-- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/tenants`
 ```json
 {
     "success": true,
@@ -326,7 +312,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `GET /tenants/{tenant_id}`
 - **Permission:** `get:tenant`
 - **General:** Returns a specific tenant object for the given ID.
-- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/tenants/8`
 ```json 
 {
     "success": true,
@@ -340,7 +326,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `POST /tenants`
 - **Permission:** `post:tenant`
 - **General:** Creates a new tenant using the submitted name.
-- **Sample:** `curl -X POST -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "William Turner"}' http://127.0.0.1:5000`
+- **Sample:** `curl -X POST -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "William Turner"}' http://127.0.0.1:5000/tenants`
 ```json
 {
     "success": true,
@@ -354,7 +340,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `PATCH /tenants/{tenant_id}`
 - **Permission:** `patch:tenant`
 - **General:** Updates an existing tenant's `name`.
-- **Sample:** `curl -X PATCH -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "Sir William Turner"}' http://127.0.0.1:5000`
+- **Sample:** `curl -X PATCH -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"name": "Sir William Turner"}' http://127.0.0.1:5000/tenants/8`
 ```json
 {
     "tenant": {
@@ -368,7 +354,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `DELETE /tenants/{tenant_id}`
 - **Permission:** `delete:tenant`
 - **General:** Deletes a tenant by ID.
-- **Sample:** `curl -X DELETE -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -X DELETE -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/tenants/8`
 ```json
 {
     "deleted": 8,
@@ -385,7 +371,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `GET /leases`
 - **Permission:** `get:leases`
 - **General:** Returns a list of all lease objects, success value, and total count.
-- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/leases`
 ```json
 {
     "leases": [
@@ -406,7 +392,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `GET /leases/{lease_id}`
 - **Permission:** `get:lease`
 - **General:** Returns a specific lease object for the given ID.
-- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/leases/6`
 ```json
 {
     "lease": {
@@ -424,7 +410,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `POST /leases`
 - **Permission:** `post:lease`
 - **General:** Creates a new lease using `description`, `start_date`, `end_date` (optional), `property_id`, and `tenant_id`.
-- **Sample:** `curl -X POST -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"description": "The Heart of Davie Jones", "start_date": "2027-01-15", "end_date": "2028-12-01", "property_id": 11, "tenant_id": 8}' http://127.0.0.1:5000`
+- **Sample:** `curl -X POST -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"description": "The Heart of Davie Jones", "start_date": "2027-01-15", "end_date": "2028-12-01", "property_id": 11, "tenant_id": 8}' http://127.0.0.1:5000/leases`
 ```json
 {
     "lease": {
@@ -442,7 +428,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `PATCH /leases/{lease_id}`
 - **Permission:** `patch:lease`
 - **General:** Updates an existing lease's `description`, `start_date`, `end_date`, `property_id`, and/or `tenant_id`.
-- **Sample:** `curl -X PATCH -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"description": "..eternity!", "start_date": "2027-02-01", "end_date": "", "property_id": 12, "tenant_id": 7}' http://127.0.0.1:5000`
+- **Sample:** `curl -X PATCH -H "Authorization: Bearer $MANAGER_TOKEN" -H "Content-Type: application/json" -d '{"description": "..eternity!", "start_date": "2027-02-01", "end_date": "", "property_id": 12, "tenant_id": 7}' http://127.0.0.1:5000/leases/6`
 ```json
 {
     "lease": {
@@ -460,7 +446,7 @@ In addition to returning errors when authorisation fails, the API will return fi
 #### `DELETE /leases/{lease_id}`
 - **Permission:** `delete:lease`
 - **General:** Deletes a lease by ID.
-- **Sample:** `curl -X DELETE -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000`
+- **Sample:** `curl -X DELETE -H "Authorization: Bearer $MANAGER_TOKEN" http://127.0.0.1:5000/leases/6`
 ```json
 {
     "deleted": 6,
@@ -479,7 +465,11 @@ In addition to returning errors when authorisation fails, the API will return fi
 ---
 
 ## Deployment
-TODO
+- **Live API URL:** `https://real-estate-management-udacity-api.onrender.com`
+- **Hosting Platform:** Render (Web Service + Managed PostgreSQL)
+- **Build Command:** `pip install -r requirements.txt && flask db upgrade`
+- **Start Command:** `gunicorn app:app`
+- **Production Environment Variables:** `SQLALCHEMY_DATABASE_URI`, `AUTH0_DOMAIN`, `ALGORITHMS`, `API_AUDIENCE`, `PYTHON_VERSION`
 
 ## Authors
 * **Kyle Saacks** — API design, database modeling, Auth0 RBAC integration, and unit testing.
