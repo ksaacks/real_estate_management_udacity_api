@@ -1,0 +1,616 @@
+{
+  "info": {
+    "_postman_id": "ef6dc07c-ffd5-4209-a077-0f22144797c4",
+    "name": "REM_Udacity",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53521147"
+  },
+  "item": [
+    {
+      "name": "POST: Landlords",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "if (jsonData.landlord && jsonData.landlord.id) {",
+              "    pm.collectionVariables.set(\"landlord_id\", jsonData.landlord.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Jack Sparrow\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/landlords",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "landlords"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET: Landlords - All",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{AGENT_TOKEN}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/landlords",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "landlords"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET: Landlords - Individual",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/landlords/{{landlord_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "landlords",
+            "{{landlord_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH: Landlords",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Captain Jack Sparrow\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/landlords/{{landlord_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "landlords",
+            "{{landlord_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST: Properties",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "if (jsonData.property && jsonData.property.id) {",
+              "    pm.collectionVariables.set(\"property_id\", jsonData.property.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Black Pearl\",\r\n    \"address\": \"7 Seas, Caribbean\",\r\n    \"landlord_id\": {{landlord_id}}\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/properties",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "properties"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET: Properties - All",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{AGENT_TOKEN}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/properties",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "properties"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET: Properties - Individual",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/properties/{{property_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "properties",
+            "{{property_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH: Properties",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"THE Black Pearl\",\r\n    \"address\": \"Anywhere on the 7 Seas, Caribbean\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/properties/{{property_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "properties",
+            "{{property_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST: Tenants",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "if (jsonData.tenant && jsonData.tenant.id) {",
+              "    pm.collectionVariables.set(\"tenant_id\", jsonData.tenant.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"William Turner\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/tenants",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "tenants"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET: Tenants - All",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{AGENT_TOKEN}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/tenants",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "tenants"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET: Tenants - Individual",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/tenants/{{tenant_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "tenants",
+            "{{tenant_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH: Tenants",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Sir William Turner\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/tenants/{{tenant_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "tenants",
+            "{{tenant_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST: Leases",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "if (jsonData.lease && jsonData.lease.id) {",
+              "    pm.collectionVariables.set(\"lease_id\", jsonData.lease.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"description\": \"The Heart of Davie Jones\",\r\n    \"start_date\": \"2027-01-15\",\r\n    \"end_date\": \"2028-12-01\",\r\n    \"property_id\": {{property_id}},\r\n    \"tenant_id\": {{tenant_id}}\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/leases",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "leases"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET: Leases - All",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{AGENT_TOKEN}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/leases",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "leases"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET: Leases - Individual",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/leases/{{lease_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "leases",
+            "{{lease_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH: Leases",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"description\": \"..eternity!\",\r\n    \"end_date\": \"\"   \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/leases/{{lease_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "leases",
+            "{{lease_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE: Leases",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/leases/{{lease_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "leases",
+            "{{lease_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE: Tenants",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Sir William Turner\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/tenants/{{tenant_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "tenants",
+            "{{tenant_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE: Properties",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/properties/{{property_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "properties",
+            "{{property_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE: Landlords",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Captain Jack Sparrow\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/landlords/{{landlord_id}}",
+          "host": [
+            "{{BASE_URL}}"
+          ],
+          "path": [
+            "landlords",
+            "{{landlord_id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{MANAGER_TOKEN}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": ""
+    },
+    {
+      "key": "MANAGER_TOKEN",
+      "value": ""
+    },
+    {
+      "key": "AGENT_TOKEN",
+      "secret": true
+    },
+    {
+      "key": "landlord_id",
+      "value": ""
+    },
+    {
+      "key": "property_id",
+      "value": ""
+    },
+    {
+      "key": "tenant_id",
+      "value": ""
+    },
+    {
+      "key": "lease_id",
+      "value": ""
+    }
+  ]
+}
